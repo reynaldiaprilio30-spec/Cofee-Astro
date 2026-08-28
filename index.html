@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Astro — Premium Cosmic Coffee</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLE SYSTEM --- */
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-light: #F3E5AB;
+            --bg-dark: #0A0B0E;
+            --bg-card: rgba(22, 25, 35, 0.7);
+            --text-light: #F4F4F6;
+            --text-muted: #A0A5B5;
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 8%;
+            background: rgba(10, 11, 14, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37, #AA771C);
+            color: #000;
+            padding: 0.75rem 1.8rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            background: linear-gradient(to right, rgba(10, 11, 14, 0.95) 40%, rgba(10, 11, 14, 0.3)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            margin-top: 60px;
+        }
+
+        .hero-subtitle {
+            color: var(--gold-primary);
+            font-family: var(--font-heading);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 3.8rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-description {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* --- MENU SECTION --- */
+        .section-padding {
+            padding: 7rem 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+        }
+
+        .card-price {
+            color: var(--gold-primary);
+            font-weight: 600;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* --- AMBIANCE SECTION --- */
+        .ambiance {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background: rgba(18, 21, 29, 0.5);
+        }
+
+        .ambiance-img-box {
+            position: relative;
+        }
+
+        .ambiance-img-box img {
+            width: 100%;
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--gold-primary);
+            color: #000;
+            padding: 1.5rem;
+            border-radius: 12px;
+            font-family: var(--font-heading);
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 4rem 8% 2rem;
+            background: #060709;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo-desc p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+            max-width: 320px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-heading);
+            color: var(--gold-primary);
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.6rem;
+            color: var(--text-muted);
+        }
+
+        .social-icons a {
+            font-size: 1.2rem;
+            margin-right: 1rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--gold-primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 900px) {
+            .hero-title { font-size: 2.8rem; }
+            .ambiance { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Dapat ditingkatkan dengan JS Mobile Menu */
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <i class="fa-solid fa-user-astronaut"></i> COFFEE ASTRO
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Signature Menu</a></li>
+            <li><a href="#about">Experiencing</a></li>
+            <li><a href="#contact">Lokasi</a></li>
+        </ul>
+        <a href="#menu" class="btn-gold">Pesan Sekarang</a>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-subtitle">Eksplorasi Rasa Antariksa</div>
+            <h1 class="hero-title">Kopi Mewah Berkelas Kosmik</h1>
+            <p class="hero-description">Nikmati keharmonisan biji kopi pilihan grade tertinggi dengan sentuhan barista profesional dalam atmosfer modern elegan Coffee Astro.</p>
+            <a href="#menu" class="btn-gold">Lihat Menu Eksklusif</a>
+        </div>
+    </section>
+
+    <section id="menu" class="section-padding">
+        <div class="section-title">
+            <h2>Signature Collections</h2>
+            <p>Koleksi racikan kopi terbaik khusus dirancang untuk penikmat cita rasa premium.</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=600" alt="Nebula Cold Brew" class="card-img">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3 class="card-title">Nebula Cold Brew</h3>
+                        <span class="card-price">Rp 55k</span>
+                    </div>
+                    <p class="card-desc">Seduhan dingin 24 jam berbasis Single Origin Ethiopia dengan sentuhan edible gold foil & aroma bunga citrus.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&q=80&w=600" alt="Starlight Latte" class="card-img">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3 class="card-title">Starlight Latte</h3>
+                        <span class="card-price">Rp 48k</span>
+                    </div>
+                    <p class="card-desc">Espresso kental berpadu susu oat premium dan taburan karamel rempah buatan rumah.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1579992357154-faf4bde95b3d?auto=format&fit=crop&q=80&w=600" alt="Astro Dark Mocha" class="card-img">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3 class="card-title">Astro Dark Mocha</h3>
+                        <span class="card-price">Rp 52k</span>
+                    </div>
+                    <p class="card-desc">Cokelat artisan Belgia 70% bertemu espresso espresso blend khas Coffee Astro.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding ambiance">
+        <div class="ambiance-img-box">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=800" alt="Suasana Cafe">
+            <div class="experience-badge">
+                4.9★<br><small>Experiential Dining</small>
+            </div>
+        </div>
+        <div>
+            <div class="hero-subtitle">Suasana & Arsitektur</div>
+            <h2 style="font-family: var(--font-heading); font-size: 2.2rem; margin-bottom: 1.5rem;">Ruang Elegan untuk Momen Berharga</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Coffee Astro tidak hanya menawarkan secangkir kopi, tetapi juga pengalaman ruang berarsitektur futuristik elegan dengan pencahayaan ambient yang hangat.</p>
+            <p style="color: var(--text-muted);">Sangat cocok untuk rapat bisnis kasual, bekerja dengan kenyamanan maksimal, atau sekadar menikmati malam yang tenang.</p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-logo-desc">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-user-astronaut"></i> COFFEE ASTRO
+                </a>
+                <p>Standard baru kafe modern yang menggabungkan kemewahan visual dan cita rasa autentik biji kopi dunia.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Kunjungi Kami</h4>
+                <ul>
+                    <li>Jl. Senopati No. 88, Jakarta Selatan</li>
+                    <li>Buka: 08.00 - 23.00 WIB</li>
+                    <li class="social-icons" style="margin-top: 1rem;">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Coffee Astro. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
